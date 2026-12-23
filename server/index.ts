@@ -496,7 +496,6 @@ const getStationDetail = forge
 
 const image = forge
   .query({
-    encrypted: false,
     isDownloadable: true,
     noAuth: true,
     description:
