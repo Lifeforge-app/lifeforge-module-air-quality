@@ -89,7 +89,7 @@ function AirQuality() {
           as={Link}
           icon="tabler:chevron-right"
           p="sm"
-          to="/air-quality"
+          to="/air_quality"
           variant="plain"
         />
       }
