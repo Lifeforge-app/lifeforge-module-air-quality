@@ -465,6 +465,7 @@ async function resolveStationDetail(
 const getStationDetail = forge
   .query({
     description: 'Get detailed air quality data for a single station',
+    lockExempt: true,
     input: {
       query: z.object({ idx: z.string() })
     },

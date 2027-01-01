@@ -17,6 +17,7 @@ const setBodyDto = z.object({
 export const get = forge
   .query({
     description: 'Get the station selected for the dashboard widget',
+    lockExempt: true,
     output: {
       OK: z.object({ station: selectionDto.nullable() })
     }
