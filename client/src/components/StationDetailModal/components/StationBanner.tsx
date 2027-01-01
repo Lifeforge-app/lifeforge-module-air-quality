@@ -51,7 +51,7 @@ function StationBanner({
           {aqi ?? '-'}
         </Text>
         <Flex align="center" gap="xs" minWidth="0">
-          <Icon icon={icon} size="1.25rem" style={{ color: level.color }} />
+          <Icon icon={icon} style={{ color: level.color }} />
           <Text truncate size="lg" style={{ color: level.color }} weight="bold">
             {label}
           </Text>
