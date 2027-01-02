@@ -3,7 +3,6 @@
   "description": "全球各地的实时空气质量监测站。",
   "buttons": {
     "displayInWidget": "显示在小部件",
-    "downloadImage": "下载图片",
     "retry": "重试"
   },
   "items": {
@@ -25,8 +24,7 @@
     }
   },
   "toast": {
-    "displayedInWidget": "站点已显示在小部件中",
-    "imageFailed": "生成站点图片失败"
+    "displayedInWidget": "站点已显示在小部件中"
   },
   "time": {
     "updated": "更新于 {{time}}"

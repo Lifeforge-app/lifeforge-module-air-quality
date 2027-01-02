@@ -3,7 +3,6 @@
   "description": "Stesen pemantauan kualiti udara secara langsung di seluruh dunia.",
   "buttons": {
     "displayInWidget": "Paparkan dalam Widget",
-    "downloadImage": "Muat Turun Gambar",
     "retry": "Cuba Lagi"
   },
   "items": {
@@ -25,8 +24,7 @@
     }
   },
   "toast": {
-    "displayedInWidget": "Stesen dipaparkan dalam widget",
-    "imageFailed": "Gagal menjana imej stesen"
+    "displayedInWidget": "Stesen dipaparkan dalam widget"
   },
   "time": {
     "updated": "dikemas kini {{time}}"

@@ -1,11 +1,9 @@
-import puppeteer from 'puppeteer-core'
 import z from 'zod'
 
 import { forgeRouter, writeContractFileToClient } from '@lifeforge/server-utils'
 
 import forge from './forge'
 import * as selectionRoutes from './routes/selection'
-import { generateStationImageHTML } from './utils/generateStationImageHTML'
 import { httpsJson } from './utils/http'
 import {
   type Api2Series,
@@ -495,78 +493,9 @@ const getStationDetail = forge
     })
   })
 
-const image = forge
-  .query({
-    isDownloadable: true,
-    noAuth: true,
-    description:
-      'Generate a 384px-wide black and white image of a station detail',
-    input: {
-      query: z.object({ idx: z.string(), t: z.string().optional() })
-    },
-    output: 'custom'
-  })
-  .callback(async ({ query: { idx }, res }) => {
-    let data: StationDetailData | null
-
-    try {
-      data = await resolveStationDetail(idx)
-    } catch {
-      res.status(400).end()
-
-      return
-    }
-
-    if (!data) {
-      res.status(404).end()
-
-      return
-    }
-
-    const browser = await puppeteer.launch({
-      executablePath: process.env.PUPPETEER_EXECUTABLE_PATH,
-      headless: true,
-      args: ['--no-sandbox', '--disable-setuid-sandbox']
-    })
-
-    const page = await browser.newPage()
-
-    await page.setViewport({
-      width: 384,
-      height: 800,
-      deviceScaleFactor: 2
-    })
-    await page.setContent(generateStationImageHTML(data))
-    await page.evaluate(async () => {
-      await document.fonts.ready
-
-      if (typeof customElements !== 'undefined') {
-        await customElements.whenDefined('iconify-icon').catch(() => {})
-      }
-      await new Promise(resolve => setTimeout(resolve, 600))
-    })
-
-    const imageBuffer = await page.screenshot({
-      type: 'png',
-      fullPage: true
-    })
-
-    await browser.close()
-
-    const buffer = Buffer.isBuffer(imageBuffer)
-      ? imageBuffer
-      : Buffer.from(imageBuffer)
-
-    res.set('Cache-Control', 'no-cache, no-store, must-revalidate')
-    res.set('Content-Type', 'image/png')
-    res.set('x-lifeforge-downloadable', 'true')
-    res.status(200).end(buffer)
-  })
-
 const routes = forgeRouter({
   getStations,
   getStationDetail,
-  image,
   selection: selectionRoutes
 })
 

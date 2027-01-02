@@ -10,7 +10,6 @@ export type EndpointGetStations_OutputOK = {
 export interface Contract {
   getStations: EndpointGetStations;
   getStationDetail: EndpointGetStationDetail;
-  image: EndpointImage;
   selection: {
     get: EndpointSelectionGet;
     set: EndpointSelectionSet;
@@ -57,18 +56,6 @@ export interface EndpointGetStationDetail_OutputOK {
     key: string;
     values: (number | null)[];
   }[];
-}
-export interface EndpointImage {
-  method: "get";
-  input: {
-    query?: EndpointImage_InputQuery;
-  };
-  output: any;
-  media: null;
-}
-export interface EndpointImage_InputQuery {
-  idx: string;
-  t?: string;
 }
 export interface EndpointSelectionGet {
   method: "get";

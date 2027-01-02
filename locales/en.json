@@ -3,7 +3,6 @@
   "description": "Live air quality monitoring stations around the world.",
   "buttons": {
     "displayInWidget": "Display in Widget",
-    "downloadImage": "Download Image",
     "retry": "Retry"
   },
   "items": {
@@ -25,8 +24,7 @@
     }
   },
   "toast": {
-    "displayedInWidget": "Station displayed in widget",
-    "imageFailed": "Failed to generate station image"
+    "displayedInWidget": "Station displayed in widget"
   },
   "time": {
     "updated": "updated {{time}}"

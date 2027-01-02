@@ -3,7 +3,6 @@
   "description": "全球各地的即時空氣品質監測站。",
   "buttons": {
     "displayInWidget": "顯示在小工具",
-    "downloadImage": "下載圖片",
     "retry": "重試"
   },
   "items": {
@@ -25,8 +24,7 @@
     }
   },
   "toast": {
-    "displayedInWidget": "站點已顯示在小工具中",
-    "imageFailed": "產生站點圖片失敗"
+    "displayedInWidget": "站點已顯示在小工具中"
   },
   "time": {
     "updated": "更新於 {{time}}"
