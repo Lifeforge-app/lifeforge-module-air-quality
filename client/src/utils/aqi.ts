@@ -37,7 +37,7 @@ export function getAqiLevel(aqi: number | null) {
 
 export function getBarColor(key: string, value: number) {
   if (WEATHER_KEYS.has(key)) {
-    return WEATHER_COLORS[key]
+    return WEATHER_COLORS[key] ?? UNKNOWN_COLOR
   }
 
   return getAqiLevel(value).color
